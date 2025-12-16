@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="popup.css" rel="stylesheet" />
+</head>
+
+<body class="body">
+    <div class="specific-config-container">
+        <div class="specific-config">
+            <span class="config-description">Específicamente en</span>
+            <span id="hostname"></span>
+            <div class="config-options">
+                <label class="fancy-radio-input">
+                    <input class="checkbox-input" type="radio" name="specific_mode" value="accept" />
+                    <div class="checkbox-label">Aceptar Cookies</div>
+                    <div class="radio-icon">
+                        <img src="images/cookie.png" width="32" height="32">
+                        <img src="images/green-tick.png" class="mode-icon" width="32" height="32">
+                    </div>
+                </label>
+                <label class="fancy-radio-input">
+                    <input class="checkbox-input" type="radio" name="specific_mode" value="reject" />
+                    <div class="checkbox-label">Rechazar Cookies</div>
+                    <div class="radio-icon">
+                        <img src="images/cookie.png" width="32" height="32">
+                        <img src="images/red-cross.png" class="mode-icon" width="32" height="32">
+                    </div>
+                </label>
+                <label class="fancy-radio-input">
+                    <input class="checkbox-input" type="radio" name="specific_mode" value="off" />
+                    <div class="checkbox-label">No hacer nada</div>
+                    <div class="radio-icon">
+                        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 256 256" enable-background="new 0 0 256 256" xml:space="preserve">
+                            <g> <path fill="#808080" d="M128,246c-65.1,0-118-52.7-118-118C10,62.7,62.9,10,128,10c65.1,0,118,52.7,118,118 C246,193.3,193.1,246,128,246z M128,33.7c-52.1,0-94.3,42.2-94.3,94.3s42.2,94.3,94.3,94.3s94.3-42.2,94.3-94.3 S180.1,33.7,128,33.7z M175.2,139.7H80.8c-6.6,0-11.7-5.4-11.7-11.7c0-6.6,5.4-11.7,11.7-11.7h94.3c6.6,0,11.7,5.4,11.7,11.7 C186.9,134.6,181.7,139.7,175.2,139.7z"/></g>
+                        </svg>
+                    </div>
+                </label>
+                <div class="selection"></div>
+            </div>
+            <div>
+                <button id="remove_specific_config_button" class="remove-specific-config">
+                    <svg class="svg-icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M128 469.34016l768 0q17.67424 0 30.16704 12.4928t12.4928 30.16704-12.4928 30.16704-30.16704 12.4928l-768 0q-17.67424 0-30.16704-12.4928t-12.4928-30.16704 12.4928-30.16704 30.16704-12.4928z"/>
+                    </svg>
+                    Eliminar regla específica para este sitio
+                </button>
+            </div>
+        </div>
+    </div><div class="general-config">
+        <span id="general_config_description" class="config-description">Cookie Banner Clicker</span>
+        <div class="config-options">
+            <label class="fancy-radio-input">
+                <input class="checkbox-input" type="radio" name="global_mode" value="accept" />
+                <div class="checkbox-label">Aceptar Cookies</div>
+                <div class="radio-icon">
+                    <img src="images/cookie.png" width="32" height="32">
+                    <img src="images/green-tick.png" class="mode-icon" width="32" height="32">
+                </div>
+            </label>
+            <label class="fancy-radio-input">
+                <input class="checkbox-input" type="radio" name="global_mode" value="reject" />
+                <div class="checkbox-label">Rechazar Cookies</div>
+                <div class="radio-icon">
+                    <img src="images/cookie.png" width="32" height="32">
+                    <img src="images/red-cross.png" class="mode-icon" width="32" height="32">
+                </div>
+            </label>
+            <label class="fancy-radio-input">
+                <input class="checkbox-input" type="radio" name="global_mode" value="off" />
+                <div class="checkbox-label">No hacer nada</div>
+                <div class="radio-icon">
+                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 256 256" enable-background="new 0 0 256 256" xml:space="preserve">
+                        <g> <path fill="#808080" d="M128,246c-65.1,0-118-52.7-118-118C10,62.7,62.9,10,128,10c65.1,0,118,52.7,118,118 C246,193.3,193.1,246,128,246z M128,33.7c-52.1,0-94.3,42.2-94.3,94.3s42.2,94.3,94.3,94.3s94.3-42.2,94.3-94.3 S180.1,33.7,128,33.7z M175.2,139.7H80.8c-6.6,0-11.7-5.4-11.7-11.7c0-6.6,5.4-11.7,11.7-11.7h94.3c6.6,0,11.7,5.4,11.7,11.7 C186.9,134.6,181.7,139.7,175.2,139.7z"/></g>
+                    </svg>
+                </div>
+            </label>
+            <div class="selection"></div>
+        </div>
+        <button id="add_specific_config_button" class="add-specific-config">
+            <svg fill="#00ff00" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="186 136 128 128" enable-background="new 0 0 500 500" xml:space="preserve">
+                <path d="M306,192h-48v-48c0-4.4-3.6-8-8-8s-8,3.6-8,8v48h-48c-4.4,0-8,3.6-8,8s3.6,8,8,8h48v48c0,4.4,3.6,8,8,8s8-3.6,8-8v-48h48c4.4,0,8-3.6,8-8S310.4,192,306,192z"/>
+            </svg>
+            Agregar configuración específica para este sitio
+        </button>
+    </div>
+    <script type="module" src="popup.js"></script>
+</body>
+
+</html>

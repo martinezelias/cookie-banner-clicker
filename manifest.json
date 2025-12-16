@@ -1,0 +1,36 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "images/cookie.png"
+      },
+      "default_popup": "popup.html",
+      "default_title": "__MSG_appName__"
+   },
+   "author": "Elías",
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [ {
+      "all_frames": false,
+      "js": [ "content_init.js" ],
+      "match_about_blank": true,
+      "matches": [ "<all_urls>" ],
+      "run_at": "document_start"
+   } ],
+   "default_locale": "en",
+   "description": "__MSG_appDesc__",
+   "host_permissions": [ "*://*/*" ],
+   "icons": {
+      "128": "images/cookie.png"
+   },
+   "incognito": "split",
+   "manifest_version": 3,
+   "name": "__MSG_AppName__",
+   "permissions": [ "storage", "tabs", "declarativeNetRequestWithHostAccess", "scripting", "browsingData" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "0.1",
+   "web_accessible_resources": [{
+      "resources": ["content.js", "utils.js", "consent_methods/redefine_add_event_listener.js", "consent_methods/transcend_airgap_set_consent.js", "consent_methods/redefine_attach_shadow_root.js"],
+      "matches": ["<all_urls>"]
+    }]
+}

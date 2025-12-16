@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@700&family=Noto+Sans:wght@300;400;600&display=swap');
+:root {
+	--hue: 223;
+	--bg: hsl(var(--hue),90%,90%);
+	--fg: hsl(var(--hue),90%,10%);
+	--primary: hsl(var(--hue),90%,50%);
+	--trans-dur: 0.3s;
+	--trans-timing: cubic-bezier(0.65,0,0.35,1);
+}
+body {
+    font-size: 1rem;
+    width: max-content;
+    margin: 0.5rem 0;
+    text-align: center;
+    background-color: #232323;
+    color: #cccccc;
+    user-select: none;
+    --selected-color: #40b9ff;
+}
+.button-container {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 0px 15px;
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none;   /* Chrome/Safari/Opera */
+    -khtml-user-select: none;    /* Konqueror */
+    -moz-user-select: none;      /* Firefox */
+    -ms-user-select: none;       /* Internet Explorer/Edge */
+    user-select: none;
+}
+.button-container .button {
+    position: relative;
+    border: 3px solid #9b9c9b;
+    height: 20px;
+    width: 40px;
+    margin-right: 5px;
+    border-radius: 40px;
+}
+.button-container.on .button {
+    border-color: #77fb6b;
+}
+.button-container .button:before {
+    content: '';
+    position: absolute;
+    height: 16px;
+    width: 16px;
+    background-color: #9b9c9b;
+    border-radius: 38px;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 1px;
+    transition: left .3s linear;
+}
+.button-container.on .button:before {
+    background-color: #77fb6b;
+    left: 17px
+}
+
+.button-container .text {
+    font-family: 'Lato', sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    color: #9b9c9b;
+}
+.button-container.on .text {
+    color: #77fb6b;
+}
+.button-container:not(.on) .text .on {
+    display: none;
+}
+.button-container.on .text .off {
+    display: none;
+}
+.specific-config-container {
+    vertical-align: top;
+    width: 0;
+    height: auto;
+    padding: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+.specific-config-container.animated {
+    transition-property: background-color, width, padding;
+    transition-duration: 0.25s;
+    transition-timing-function: linear;
+}
+.show-specific-config .specific-config-container, .specific-config {
+    width: 25em;
+    height: auto;
+}
+.specific-config {
+    opacity: 0;
+    transform: translateX(100%);
+}
+.specific-config.animated {
+    transition: opacity 0.25s linear, transform 0.25s linear;
+}
+.specific-config span {
+    color: #90ff90;
+}
+.show-specific-config .specific-config {
+    opacity: 1;
+    transform: none;
+}
+.on-input-wrapper:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+.center {
+    text-align: center;
+}
+.green {
+    color: #77fb6b;
+}
+#general_config_description {
+    margin: 0.666em 0;
+}
+.config-description {
+    display: inline-block;
+    font-size: 2em;
+}
+#hostname {
+    font-size: 2em;
+    word-break: break-word;
+}
+.general-config {
+    width: 25em;
+    padding-left: 0;
+    border-left: 0px solid transparent;
+    transition-property: padding-left, border;
+    transition-duration: 0.25s;
+    transition-timing-function: linear;
+}
+.specific-config-container, .general-config {
+    display: inline-block;
+    box-sizing: border-box;
+}
+.show-specific-config .general-config {
+    border-left: 1px solid #808080;
+}
+.config-options {
+    position: relative;
+    width: 20em;
+    margin: 0 auto;
+}
+label.fancy-radio-input,
+input[type="radio"] {
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+label.fancy-radio-input {
+	background-color: hsla(0,0%,100%,0);
+	border-radius: 0.75em;
+	display: flex;
+	align-items: center;
+	padding: 1.5em;
+	transition: background-color var(--trans-dur);
+}
+label.fancy-radio-input input[type="radio"] {
+	background-color: hsl(0,0%,100%);
+	border-radius: 50%;
+	box-shadow:
+		0 0 0 0.0625em hsl(var(--hue),90%,80%),
+		0 0.125em 0.125em 0.0625em hsla(var(--hue),90%,10%,0.3);
+	flex-shrink: 0;
+	margin-inline-end: 1em;
+	outline: transparent;
+	position: relative;
+	width: 1.5em;
+	height: 1.5em;
+	transition:
+		background-color var(--trans-dur),
+		box-shadow var(--trans-dur);
+	-webkit-appearance: none;
+	appearance: none;
+}
+label.fancy-radio-input input[type="radio"]:before,
+label.fancy-radio-input input[type="radio"]:after {
+	border-radius: 50%;
+	content: "";
+	display: block;
+	position: absolute;
+	transform: scale(0);
+	transition: transform var(--trans-dur) var(--trans-timing);
+}
+label.fancy-radio-input input[type="radio"]:before {
+	box-shadow:
+		0 0 0 0.5em var(--primary) inset,
+		0 0 0 0.0625em var(--primary);
+	top: -0.0625em;
+	left: -0.0625em;
+	width: calc(100% + 0.125em);
+	height: calc(100% + 0.125em);
+}
+label.fancy-radio-input input[type="radio"]:after {
+	background-color: hsl(0,0%,100%);
+	top: 25%;
+	left: 25%;
+	width: 50%;
+	height: 50%;
+}
+label.fancy-radio-input input[type="radio"]:checked:before,
+label.fancy-radio-input input[type="radio"]:checked:after {
+	transform: scale(1);
+}
+label.fancy-radio-input:has(input[type="radio"]:checked),
+label.fancy-radio-input:has(input[type="radio"]:not(:checked)):hover {
+	background-color: hsla(240deg,100%,50%,0.3);
+}
+.selection {
+	border-radius: 0.75em;
+	box-shadow: 0 0 0 0.125em var(--primary) inset;
+	display: none;
+	pointer-events: none;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 5.25em;
+	transition: transform var(--trans-dur) var(--trans-timing);
+}
+label.fancy-radio-input:has(input[type="radio"]:checked) ~ .selection {
+	animation: fade-in var(--trans-dur) var(--trans-timing);
+	display: inherit;
+}
+label.fancy-radio-input:nth-of-type(2):has(input[type="radio"]:checked) ~ .selection {
+	transform: translateY(100%);
+}
+label.fancy-radio-input:nth-of-type(3):has(input[type="radio"]:checked) ~ .selection {
+	transform: translateY(200%);
+}
+label.fancy-radio-input .radio-icon {
+    position: relative;
+    margin-left: auto;
+}
+label.fancy-radio-input .radio-icon img, label.fancy-radio-input .radio-icon svg {
+    display: inline-block;
+    width: 2em;
+    height: 2em;
+}
+label.fancy-radio-input .radio-icon img.mode-icon, label.fancy-radio-input .radio-icon svg.mode-icon {
+    position: absolute;
+    width: 1.5em;
+    height: 1.5em;
+    left: 1em;
+    top: 1em;
+}
+.add-specific-config {
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    opacity: 1;
+    visibility: visible;
+}
+.add-specific-config.animated {
+    transition: background-color 0.25s linear, opacity 0.25s linear, visibility 0.25s linear;
+}
+.add-specific-config:hover {
+    background-color: rgba(0,255,0,.1);
+}
+.remove-specific-config {
+    color: #ff0000;
+    border: 1px solid #ff0000;
+    transition: background-color 0.25s linear;
+}
+.remove-specific-config:hover {
+    background-color: rgba(255, 0, 0, 0.1);
+}
+.add-specific-config, .remove-specific-config {
+    appearance: none;
+    font-size: 1em;
+    margin-top: 0.5em;
+    padding: 1em;
+    background-color: transparent;
+    border-radius: 1em;
+}
+.show-specific-config .add-specific-config {
+    opacity: 0;
+    visibility: hidden;
+}
+.add-specific-config svg, .remove-specific-config svg {
+    display: inline-block;
+    height: 1em;
+    vertical-align: top;
+}
